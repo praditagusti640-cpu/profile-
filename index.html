@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - @skyframe.vsl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&family=Allison&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            /* Warna Abu-abu Beige sesuai permintaan */
+            --bg-color: #ebe9e4; 
+            --text-dark: #262223;
+            --pink-main: #ff8cb6;
+            --pink-deep: #f06292;
+            --white-frame: #ffffff;
+            --glow-pink: rgba(255, 140, 182, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Tekstur Kertas Nyata (Grain Effect) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Background Soft Glow Pink */
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow-pink) 0%, rgba(235,233,228,0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        #glow-1 { width: 600px; height: 600px; top: -100px; right: -100px; }
+        #glow-2 { width: 500px; height: 500px; bottom: 10%; left: -100px; }
+
+        /* Animasi Gelombang Halus */
+        .wave-container {
+            position: absolute;
+            width: 100%; height: 100%;
+            top: 0; left: 0; z-index: -2;
+            overflow: hidden; pointer-events: none;
+        }
+        .wave {
+            position: absolute;
+            bottom: 0; left: 0; width: 200%; height: 300px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23ff8cb6" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+            animation: waveFlow 25s linear infinite;
+        }
+        @keyframes waveFlow { 
+            0% { transform: translateX(0); } 
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* Navigasi */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 35px 10%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            background: rgba(235, 233, 228, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: 2px; }
+        .nav-links { display: flex; list-style: none; gap: 40px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--pink-main); }
+
+        section { min-height: 100vh; padding: 140px 10% 80px 10%; display: flex; flex-direction: column; justify-content: center; }
+
+        /* HERO SECTION */
+        .hero-wrap { text-align: center; position: relative; }
+        .creative-text { font-family: 'Allison', cursive; font-size: 180px; line-height: 0.1; color: var(--text-dark); opacity: 0.9; }
+        .portfolio-title { font-family: 'Playfair Display', serif; font-size: 150px; font-weight: 700; text-transform: uppercase; color: var(--pink-main); line-height: 0.8; letter-spacing: -5px; }
+        .by-tag { margin-top: 30px; font-size: 14px; letter-spacing: 5px; font-weight: 600; color: #888; }
+
+        /* TEAM SECTION */
+        .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .team-list li { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; margin-bottom: 20px; list-style: none; transition: 0.3s; position: relative; padding-left: 40px; }
+        .team-list li::before { content: "✦"; position: absolute; left: 0; color: var(--pink-main); font-size: 24px; }
+        .team-list li:hover { color: var(--pink-main); transform: translateX(15px); }
+
+        /* PHOTO FRAME (EFEK NYATA & SHADOW) */
+        .photo-card {
+            width: 100%;
+            background: var(--white-frame);
+            padding: 15px 15px 15px 15px; /* Bingkai putih tebal */
+            border-radius: 2px;
+            /* Shadow yang lebih dalam dan nyata */
+            box-shadow: 
+                0 10px 20px rgba(0,0,0,0.1), 
+                0 6px 6px rgba(0,0,0,0.1),
+                0 0 100px rgba(0,0,0,0.05);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .photo-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.15), 
+                0 20px 20px rgba(255, 140, 182, 0.2);
+        }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 1px; display: block; }
+
+        /* GALLERY SECTION (HANYA GAMBAR) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+            margin-top: 50px;
+        }
+        .gallery-item { display: flex; flex-direction: column; }
+        /* Variasi tinggi gambar agar terlihat organik */
+        .h-tall { height: 450px; }
+        .h-short { height: 320px; }
+
+        /* CONTACT SECTION */
+        .contact-box { text-align: center; max-width: 800px; margin: 0 auto; }
+        .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 60px; }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .contact-card:hover { background: #fff; transform: translateY(-10px); border-color: var(--pink-main); box-shadow: 0 20px 40px var(--glow-pink); }
+        .contact-card i { font-size: 30px; margin-bottom: 15px; color: var(--pink-deep); }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .creative-text { font-size: 100px; }
+            .portfolio-title { font-size: 60px; letter-spacing: -2px; }
+            .team-grid, .gallery-grid, .contact-grid { grid-template-columns: 1fr; }
+            .h-tall, .h-short { height: 350px; }
+            section { padding: 100px 5%; }
+            nav .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow" id="glow-1"></div>
+    <div class="glow" id="glow-2"></div>
+    
+    <div class="wave-container">
+        <div class="wave"></div>
+    </div>
+
+    <nav>
+        <div class="logo">SKYFRAME.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="hero-wrap">
+            <div class="creative-text">Creative</div>
+            <h1 class="portfolio-title">Portfolio</h1>
+            <div class="by-tag">BY @SKYFRAME.VSL</div>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="team-grid">
+            <ul class="team-list">
+                <li>Gusti Pradita</li>
+                <li>Jihad Fisabili</li>
+                <li>Raihan</li>
+                <li>Adli Fahrezi</li>
+                <li>Zulfikar Azizi</li>
+            </ul>
+            <div class="photo-card h-tall">
+                <img src="https://lh3.googleusercontent.com/d/1XMyTL0DOvejJjPigvgr5v1W9jd1xLztL" alt="Skyframe Team">
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 style="font-family: 'Playfair Display'; font-size: 40px; margin-bottom: 20px;">Karya Pilihan</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="photo-card h-short">
+                    <img src="https://lh3.googleusercontent.com/d/1efYjqCRtpKmmO1CczQpuUFJvJbyHj5Cz" alt="Work 1">
+                </div>
+            </div>
+            <div class="gallery-item" style="margin-top: 50px;">
+                <div class="photo-card h-tall">
+                    <img src="https://lh3.googleusercontent.com/d/1lbmqyD83x4OspA56K4lDHwxPHIgZpd3A" alt="Work 2">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="photo-card h-short">
+                    <img src="https://lh3.googleusercontent.com/d/1ATdA1bbV-ty2l57Y6k1FaHku45PzrBPc" alt="Work 3">
+                </div>
+            </div>
+            <div class="gallery-item" style="margin-top: 50px;">
+                <div class="photo-card h-tall">
+                    <img src="https://lh3.googleusercontent.com/d/1Y2aiCqvdFvgIBWGxHsB865zrLKI3pC5B" alt="Work 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-box">
+            <h2 style="font-family: 'Playfair Display'; font-size: 50px; margin-bottom: 15px;">Mulai Kolaborasi</h2>
+            <p style="color: #666; font-weight: 300;">Wujudkan visi visual Anda bersama tim kreatif @skyframe.vsl</p>
+            
+            <div class="contact-grid">
+                <a href="https://instagram.com/skyframe.vsl" target="_blank" class="contact-card">
+                    <i class="fa-brands fa-instagram"></i>
+                    <h5>Instagram</h5>
+                    <p>@skyframe.vsl</p>
+                </a>
+                <a href="mailto:skyframe806@gmail.com" class="contact-card">
+                    <i class="fa-regular fa-envelope"></i>
+                    <h5>Email</h5>
+                    <p>skyframe806@gmail.com</p>
+                </a>
+                <a href="https://wa.me/6281290645811" target="_blank" class="contact-card">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h5>WhatsApp</h5>
+                    <p>081290645811</p>
+                </a>
+            </div>
+
+            <footer style="margin-top: 100px; font-size: 11px; opacity: 0.5; letter-spacing: 2px;">
+                &copy; 2026 SKYFRAME.VSL VISUAL STUDIO
+            </footer>
+        </div>
+    </section>
+
+</body>
+</html>
